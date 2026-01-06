@@ -1,0 +1,68 @@
+WEEK 1 — FOUNDATION (NO EXCUSES)
+DAY 1 — Type System Basics (But Correctly)
+
+Goal: Stop thinking in JS. Start thinking in types.
+
+You must understand:
+
+1. Structural typing
+2. Type inference
+3. type vs interface
+
+Why TS ≠ runtime safety
+
+✅ DAY 1 TASK — DO NOT OVERSIMPLIFY
+Task: User Profile Model
+
+You must design a type-safe model for this scenario:
+
+A system has users.
+Users can be:
+
+- Guest (no id, no email)
+- Registered user (id, email)
+- Admin (id, email, permissions[])
+
+Requirements:
+
+Impossible states must be unrepresentable
+
+1. No enums
+2. No any
+3. No redundant fields
+4. TS should narrow automatically
+5. Exhaustiveness checking is REQUIRED
+
+Example usage that MUST work:
+function printUser(user: User) {
+if (user.type === "guest") {
+user.id // ❌ should be a compile error
+}
+
+if (user.type === "admin") {
+user.permissions // ✅ OK
+}
+}
+
+📤 Submission Rules
+
+Questions -
+
+1. Why you chose type or interface?
+2. How narrowing works in your solution?
+
+🎤 FAANG-STYLE INTERVIEW QUESTION (ANSWER THIS)
+
+1. Why does TypeScript use structural typing instead of nominal typing, and what are the trade-offs?
+
+No buzzwords. Assume interviewer is senior.
+
+❌ Failure Criteria
+
+Instant fail if I see:
+
+1. any
+2. Optional properties where they shouldn't be
+3. Unclear discriminant
+4. “Just in case” fields
+5. Overengineering

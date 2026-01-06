@@ -1,0 +1,145 @@
+1. Why TS ≠ runtime safety
+   Ans - TypeScript (TS) improves compile-time safety, but it does not guarantee runtime safety.
+
+2. Why you chose type or interface?
+   You choose type or interface based on intent, not preference.
+   The short rule (easy to remember)
+
+   Use interface for object shapes that are meant to be extended or implemented.
+   Use type for everything else.
+   eg.
+   type User = GuestUser | RegisteredUser | AdminUser;
+   his is the key reason.
+
+   ❌ interface cannot do this
+   interface User = GuestUser | AdminUser // ❌ illegal
+
+   - Only "type" can express:
+
+     1. unions (|)
+     2. intersections (&)
+     3. primitives
+     4. mapped types
+     5. conditional types
+
+   - type = exact, closed, composable definitions
+
+     1. Unions (your case)
+        type Status = "idle" | "loading" | "error";
+
+     2. Discriminated unions
+        type Shape =
+        | { kind: "circle"; radius: number }
+        | { kind: "square"; size: number };
+
+     3. Non-object types
+        type ID = string | number;
+        type Callback = (x: number) => void;
+
+   - interface = open, extendable contracts
+     Use interface when you want:
+
+     1. Extension
+        interface User {
+        id: string;
+        }
+
+        interface AdminUser extends User {
+        permissions: string[];
+        }
+
+        This models “is-a” relationships.
+
+     2. Declaration merging (important!)
+        interface Window {
+        myAppVersion: string;
+        }
+
+        interface Window {
+        analytics: object;
+        }
+
+        These merge automatically.
+        This is impossible with type.
+
+     3. Classes to implement
+        interface Serializable {
+        serialize(): string;
+        }
+
+        class User implements Serializable {
+        serialize() {
+        return "data";
+        }
+        }
+
+        implements works best with interfaces (by design).
+
+---
+
+- Note:Many professional TS teams follow: \*
+
+1. interface → public APIs, DTOs, class contracts \*
+2. type → domain models, unions, internal logic \*
+
+---
+
+3. How narrowing works in your solution?
+   Narrowing is TypeScript’s ability to reduce a variable’s possible types based on control-flow checks, so that inside a given branch the type is more specific and safe to use.
+
+   - switch (user.type) triggers control-flow narrowing
+   - Each case narrows user to one exact type
+
+4. FAANG Question -Why does TypeScript use structural typing instead of nominal typing, and what are the trade-offs?
+
+   TypeScript uses structural typing because it must seamlessly interoperate with JavaScript, which has no notion of nominal types. Structural typing allows TypeScript to type-check existing JS codebases incrementally and ergonomically without requiring explicit type declarations everywhere.
+
+   The trade-off is that structural typing can allow accidental compatibility — two objects with the same shape but different intent can be assigned to each other. Nominal typing avoids this but introduces boilerplate and friction that would make JavaScript interop impractical.
+
+eg.
+
+- structural typing
+
+  Point2D Vector2D
+  +------+ +------+
+  | x: # | | x: # |
+  | y: # | | y: # |
+  +------+ +------+
+
+let p: Point2D = { x: 0, y: 0 };
+let v: Vector2D = p; // ✅ works
+
+- nominal typing
+
+  Point2D Vector2D
+  +------+ +------+
+  | x: # | | x: # |
+  | y: # | | y: # |
+  +------+ +------+
+
+Point2D p = new Point2D(0,0);
+Vector2D v = p; // ❌ compile error
+
+---
+
+- Note:
+
+1. “duck typing” principle
+
+Function expects: { x: number, y: number }
+Passed object: { x: 10, y: 20, z: 30 } ✅
+
+Extra properties don’t block assignment.
+Structural typing focuses on what exists, not what it’s called.
+
+2. Trade-offs diagram (simple boxes)
+
+- Structural Typing
+  Pros: Flexible, JS-compatible, ergonomic
+  Cons: Accidental compatibility, weaker semantic guarantees
+
+- Nominal Typing
+  Pros: Strict contracts, no accidental matching
+  Cons: More boilerplate, harder JS interop
+
+---
