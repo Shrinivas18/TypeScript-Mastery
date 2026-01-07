@@ -1,0 +1,50 @@
+✅ DAY 2 TASK — Generic Utility (FAANG FILTER)
+Task: Typed API Response Wrapper
+
+You must design a generic result type for async operations.
+
+Requirements:
+
+- Three states:
+  1. loading
+  2. success (data)
+  3. error (message)
+
+- Must be generic
+
+- Must enforce:
+  1. data exists only in success
+  2. error exists only in error
+
+- Exhaustiveness checking required
+
+- No enums
+
+- No any
+
+Example usage (must compile correctly):
+  function handleResult<T>(result: Result<T>) {
+    if (result.status === "success") {
+      result.data; // ✅ T
+    }
+
+    if (result.status === "error") {
+      result.error; // ✅ string
+    }
+  }
+
+🎤 DAY 2 INTERVIEW QUESTION
+
+Answer in text:
+
+What is the difference between generics and unions, and when would you choose one over the other?
+
+❌ Instant Fail If:
+
+  - Optional properties used incorrectly
+
+  - Generic used where union is enough (or vice versa)
+
+  - as casting
+
+  - Overengineering
