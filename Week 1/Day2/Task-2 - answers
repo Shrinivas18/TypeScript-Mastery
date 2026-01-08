@@ -1,3 +1,32 @@
 1. What is the difference between generics and unions, and when would you choose one over the other?
 
 Ans -
+
+Generics vs Unions (FAANG Interview Answer)
+
+Generics and unions solve different type-system problems.
+
+- Generics are used when the exact type is unknown at design time but must remain consistent across inputs and outputs.
+
+  function identity<T>(value: T): T {
+  return value;
+  }
+
+  - Here, T is inferred at the call site, and the function preserves the type relationship. Generics are ideal for reusable abstractions like collections, utilities, and APIs where behavior is type-agnostic.
+
+- Unions are used when a value can be one of a fixed, known set of types, and each variant may require different handling.
+
+  function format(value: string | number) {
+  if (typeof value === "string") {
+  return value.toUpperCase();
+  }
+  return value.toFixed(2);
+  }
+
+  - Unions are ideal for modeling variants, API responses, and state machines, where type narrowing is required.
+
+Key Difference
+
+- Generics model unknown but consistent types.
+
+- Unions model known but multiple types.
