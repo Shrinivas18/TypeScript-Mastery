@@ -30,3 +30,9 @@ Key Difference
 - Generics model unknown but consistent types.
 
 - Unions model known but multiple types.
+
+FAANG Answer
+
+Generics model relationships between types where the concrete type is unknown but must stay consistent, while unions model choice between known alternatives.
+
+I use generics when behavior is identical regardless of type (e.g., collections, API wrappers), and unions when behavior differs based on the variant (e.g., state machines, result states).
