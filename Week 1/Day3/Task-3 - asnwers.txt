@@ -1,0 +1,12 @@
+Question - What does keyof do, and why is it essential for building type-safe APIs?
+
+Ans - 
+    keyof produces a union of all property names of a type.
+    eg.
+        type Keys = keyof typeof user;  // "id" | "age" | "isAdmin"
+    
+    It is essential for type-safe APIs because - 
+        - Prevents invalid property access
+        - Enables compile-time validation
+        - Allows APIs to reflect real object structure
+        - Enables exact return types via T[K]
