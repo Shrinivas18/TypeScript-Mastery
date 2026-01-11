@@ -11,4 +11,4 @@ const user = {
 const age = getValue(user, "age"); // number
 const admin = getValue(user, "isAdmin"); // boolean
 
-getValue(user, "email"); //compile-time error
+// getValue(user, "email"); // compile-time error

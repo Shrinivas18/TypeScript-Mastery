@@ -10,3 +10,17 @@ Ans -
         - Enables compile-time validation
         - Allows APIs to reflect real object structure
         - Enables exact return types via T[K]
+
+eg.
+interface UserSettings {
+  username: string;
+  email: string;
+  notificationsEnabled: boolean;
+}
+
+// SettingKey is the union type: "username" | "email" | "notificationsEnabled"
+type SettingKey = keyof UserSettings; 
+
+const key1: SettingKey = "email"; // OK
+// const key2: SettingKey = "theme"; // Error: "theme" is not a valid key
+
